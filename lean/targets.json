@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-012305-E0EE-FiniteFieldExponentialSumsAreNonzeroInLargeCharacteristic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be prime and $q=p^e$ with $e\\ge 1$. For a nontrivial additive character $\\psi_0$ from the additive group of $\\mathbb{F}_p$ to $\\mathbb{C}^\\times$ and a polynomial $f\\in\\mathbb{F}_q[t]$, define\n$$S_q(f)=\\sum_{x\\in\\mathbb{F}_q}\\psi_0\\!\\left(\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}(f(x))\\right),$$\nwhere $\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}$ is the absolute trace to the prime field.\n\nProve that for every integer $r\\ge 1$ there is a bound $B(r)\\in\\mathbb{N}$ with the following property. For every prime $p>B(r)$ with $\\gcd(r,p)=1$, every integer $e\\ge 1$ with $\\gcd(r,p^e-1)>1$, every $f\\in\\mathbb{F}_{p^e}[t]$ of degree exactly $r$, and every nontrivial $\\psi_0$ as above, one has $S_{p^e}(f)\\ne 0$.",
+          "title": "Wan’s nonvanishing conjecture for finite field exponential sums",
+          "value": "The conjecture would give a uniform criterion forcing the one-variable sum in the intermediate main term of Wan’s higher Kloosterman sum formula to be nonzero."
+        },
+        "zh": {
+          "statement": "设 $p$ 为素数，$q=p^e$，其中 $e\\ge 1$。对从 $\\mathbb{F}_p$ 的加法群到 $\\mathbb{C}^\\times$ 的任一非平凡加性特征标 $\\psi_0$ 及多项式 $f\\in\\mathbb{F}_q[t]$，定义\n$$S_q(f)=\\sum_{x\\in\\mathbb{F}_q}\\psi_0\\!\\left(\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}(f(x))\\right),$$\n其中 $\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}$ 是到素域的绝对迹。\n\n证明对每个整数 $r\\ge 1$，存在界 $B(r)\\in\\mathbb{N}$，使得对每个满足 $p>B(r)$ 且 $\\gcd(r,p)=1$ 的素数 $p$、每个满足 $e\\ge 1$ 且 $\\gcd(r,p^e-1)>1$ 的整数 $e$、每个次数恰为 $r$ 的多项式 $f\\in\\mathbb{F}_{p^e}[t]$，以及上述每个非平凡加性特征标 $\\psi_0$，均有 $S_{p^e}(f)\\ne 0$。",
+          "title": "Wan 的有限域指数和非零猜想",
+          "value": "该猜想将为 Wan 的高阶克洛斯特曼和公式中出现在中间主项里的单变量指数和提供统一的非零条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daqing Wan"
+        ],
+        "locator": "Conjecture One dot Seven on printed page three and Conjecture Five dot Eight on printed page twelve. The standard character is defined at the start of Section Five on printed page ten.",
+        "path": "README.md",
+        "prior_credit": "Daqing Wan posed the conjecture, gave the monomial argument, and proved the criterion relating vanishing to the existence of an Artin–Schreier shift that yields a permutation polynomial. Wan identifies Lenstra’s theorem on the Carlitz–Wan conjecture as the permutation polynomial analogue.",
+        "revision": "6b57955d88e46a9d1b937fbcaa8712f839baec00",
+        "sha256": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e"
+      },
+      "state": "preparing",
+      "target_digest": "abf794d2353da53dd08a23bcdcf1b2cb114fa9ea3334c0e67c50ac6929ae5884"
+    }
+  }
 }
