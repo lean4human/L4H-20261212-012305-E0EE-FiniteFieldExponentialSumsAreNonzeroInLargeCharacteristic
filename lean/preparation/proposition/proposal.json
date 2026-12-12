@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$S_q(f)=\\sum_{x\\in\\mathbb{F}_q}\\psi_0\\!\\left(\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}(f(x))\\right),$$\nwhere $\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}$ is the absolute trace to the prime field.",
+      "id": "absolute-trace-sum",
+      "lean_fragment": "Finset.sum (Finset.univ : Finset K)\n                  (fun x => ψ (Algebra.trace (ZMod p) K (f.eval x)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $r\\ge 1$ there is a bound $B(r)\\in\\mathbb{N}$ with the following property.",
+      "id": "uniform-threshold",
+      "lean_fragment": "∀ (r : ℕ), 0 < r →\n    ∃ bound : ℕ,\n      ∀ (p : ℕ) [Fact (Nat.Prime p)], bound < p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every prime $p>B(r)$ with $\\gcd(r,p)=1$",
+      "id": "prime-characteristic-and-coprimality",
+      "lean_fragment": "∀ (p : ℕ) [Fact (Nat.Prime p)], bound < p → Nat.Coprime r p →\n        ∀ (K : Type) [Field K] [Fintype K] [CharP K p]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every integer $e\\ge 1$ with $\\gcd(r,p^e-1)>1$",
+      "id": "finite-fields-and-size-condition",
+      "lean_fragment": "∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n          letI : Algebra (ZMod p) K := ZMod.algebra K p\n          1 < Nat.gcd r (Fintype.card K - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $f\\in\\mathbb{F}_{p^e}[t]$ of degree exactly $r$",
+      "id": "polynomial-of-exact-degree",
+      "lean_fragment": "∀ (f : Polynomial K), f.degree = (r : WithBot ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every nontrivial $\\psi_0$ as above",
+      "id": "nontrivial-additive-character",
+      "lean_fragment": "∀ (ψ : AddChar (ZMod p) ℂ), ψ ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "one has $S_{p^e}(f)\\ne 0$.",
+      "id": "nonzero-complex-value",
+      "lean_fragment": "Finset.sum (Finset.univ : Finset K)\n                  (fun x => ψ (Algebra.trace (ZMod p) K (f.eval x))) ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6b57955d88e46a9d1b937fbcaa8712f839baec00",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition spells out a characteristic threshold that depends only on the polynomial degree and applies to every extension degree, every polynomial of that exact degree, and every nontrivial additive character of the prime field.",
+      "credit": "Daqing Wan proposed the conjecture in Higher Kloosterman Sums in Finite Semi-Simple Algebras. He gave the monomial case and the Artin–Schreier criterion for vanishing, and cited Lenstra’s theorem on the Carlitz–Wan conjecture as the permutation polynomial analogue.",
+      "motivation": "Wan’s asymptotic formula for higher Kloosterman sums has an intermediate main term controlled by a one-variable exponential sum. The conjecture asks when that sum must be nonzero uniformly over finite fields of large characteristic.",
+      "statement": "Let $p$ be prime and $q=p^e$ with $e\\ge 1$. For a nontrivial additive character $\\psi_0$ from the additive group of $\\mathbb{F}_p$ to $\\mathbb{C}^\\times$ and a polynomial $f\\in\\mathbb{F}_q[t]$, define\n$$S_q(f)=\\sum_{x\\in\\mathbb{F}_q}\\psi_0\\!\\left(\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}(f(x))\\right),$$\nwhere $\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}$ is the absolute trace to the prime field.\n\nProve that for every integer $r\\ge 1$ there is a bound $B(r)\\in\\mathbb{N}$ with the following property. For every prime $p>B(r)$ with $\\gcd(r,p)=1$, every integer $e\\ge 1$ with $\\gcd(r,p^e-1)>1$, every $f\\in\\mathbb{F}_{p^e}[t]$ of degree exactly $r$, and every nontrivial $\\psi_0$ as above, one has $S_{p^e}(f)\\ne 0$.",
+      "title": "Wan’s nonvanishing conjecture for finite field exponential sums"
+    },
+    "zh": {
+      "contribution": "冻结命题明确特征下界只依赖多项式次数，并对每个扩张次数、该确切次数的每个多项式以及素域的每个非平凡加性特征标统一适用。",
+      "credit": "Daqing Wan 在《有限半单代数上的高阶克洛斯特曼和》中提出猜想，给出单项式情形和消失的 Artin–Schreier 判据，并引用 Lenstra 对 Carlitz–Wan 猜想的定理作为置换多项式的类比。",
+      "motivation": "Wan 的高阶克洛斯特曼和渐近公式含有一个中间主项，其消失由单变量指数和决定。这个猜想追问在大特征有限域上统一保证该指数和非零的条件。",
+      "statement": "设 $p$ 为素数，$q=p^e$，其中 $e\\ge 1$。对从 $\\mathbb{F}_p$ 的加法群到 $\\mathbb{C}^\\times$ 的任一非平凡加性特征标 $\\psi_0$ 及多项式 $f\\in\\mathbb{F}_q[t]$，定义\n$$S_q(f)=\\sum_{x\\in\\mathbb{F}_q}\\psi_0\\!\\left(\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}(f(x))\\right),$$\n其中 $\\operatorname{Tr}_{\\mathbb{F}_q/\\mathbb{F}_p}$ 是到素域的绝对迹。\n\n证明对每个整数 $r\\ge 1$，存在界 $B(r)\\in\\mathbb{N}$，使得对每个满足 $p>B(r)$ 且 $\\gcd(r,p)=1$ 的素数 $p$、每个满足 $e\\ge 1$ 且 $\\gcd(r,p^e-1)>1$ 的整数 $e$、每个次数恰为 $r$ 的多项式 $f\\in\\mathbb{F}_{p^e}[t]$，以及上述每个非平凡加性特征标 $\\psi_0$，均有 $S_{p^e}(f)\\ne 0$。",
+      "title": "Wan 的有限域指数和非零猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-012305-E0EE-FiniteFieldExponentialSumsAreNonzeroInLargeCharacteristic",
+  "review_scope": {
+    "boundary_cases": "The degree-one implication has an impossible field-size hypothesis. Prime fields are included. Any threshold may be increased to cover the explicit degree-coprimality condition of the first formulation.",
+    "correspondence": {
+      "conclusion": "For every eligible finite field, exact-degree polynomial and nontrivial prime-field character, the complex value of the sum is nonzero.",
+      "correspondence": "The Lean binder order gives a degree-only threshold. The arbitrary finite field ranges over all extension degrees in the source. The trace character and scalar multiplication of polynomials account for Wan’s choice of additive character.",
+      "definitions": "The one-variable exponential sum on printed page ten uses polynomial evaluation followed by absolute trace and a nontrivial prime-field additive character.",
+      "hypotheses": "A bound for each positive degree controls the prime characteristic uniformly. The degree is coprime to the characteristic and has a common divisor greater than one with the field size minus one.",
+      "reviewer": "site-review-1FDM1152-g1ifQfV39KBlJVpxLTT-x0cV2bC8SSj6tE",
+      "scope": "The source and target express the nonvanishing conjecture. The Artin–Schreier statement is equivalent within the same large-characteristic range. Problem Five dot Two has its own exact-degree counting target.",
+      "source_statement": "Daqing Wan states the conjecture on printed page three as Conjecture One dot Seven and restates it on printed page twelve as Conjecture Five dot Eight."
+    },
+    "dependencies": "The target uses Mathlib’s polynomial, prime field algebra, absolute trace, additive character and finite sum. The nearby exact-degree counting theorem is independent proof evidence for its own statement.",
+    "domains": "Degrees, primes and the threshold are natural numbers with the stated positivity and primality. Polynomial coefficients and arguments are in the same finite field. The character acts on the prime field with complex unit values.",
+    "nonvacuity": "For degree two, odd primes above any bound and their finite extensions satisfy both arithmetic hypotheses. Exact-degree polynomials and nontrivial prime-field characters exist in these instances.",
+    "preparer": "site-publication-6b57955d88e46a9d1b937fbcaa8712f839baec00",
+    "reviewer": "site-review-1FDM1152-g1ifQfV39KBlJVpxLTT-x0cV2bC8SSj6tE",
+    "source_sha256": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e",
+    "target_digest": "abf794d2353da53dd08a23bcdcf1b2cb114fa9ea3334c0e67c50ac6929ae5884"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daqing Wan"
+    ],
+    "locator": "Conjecture One dot Seven on printed page three and Conjecture Five dot Eight on printed page twelve. The standard character is defined at the start of Section Five on printed page ten.",
+    "path": "README.md",
+    "prior_credit": "Daqing Wan posed the conjecture, gave the monomial argument, and proved the criterion relating vanishing to the existence of an Artin–Schreier shift that yields a permutation polynomial. Wan identifies Lenstra’s theorem on the Carlitz–Wan conjecture as the permutation polynomial analogue.",
+    "revision": "6b57955d88e46a9d1b937fbcaa8712f839baec00",
+    "sha256": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e"
+  },
+  "source_digest": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e",
+  "sources": {
+    "README.md": {
+      "sha256": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 0 < r →\n    ∃ bound : ℕ,\n      ∀ (p : ℕ) [Fact (Nat.Prime p)], bound < p → Nat.Coprime r p →\n        ∀ (K : Type) [Field K] [Fintype K] [CharP K p],\n          letI : Algebra (ZMod p) K := ZMod.algebra K p\n          1 < Nat.gcd r (Fintype.card K - 1) →\n            ∀ (f : Polynomial K), f.degree = (r : WithBot ℕ) →\n              ∀ (ψ : AddChar (ZMod p) ℂ), ψ ≠ 1 →\n                Finset.sum (Finset.univ : Finset K)\n                  (fun x => ψ (Algebra.trace (ZMod p) K (f.eval x))) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "abf794d2353da53dd08a23bcdcf1b2cb114fa9ea3334c0e67c50ac6929ae5884"
+  },
+  "target_id": "proposition"
+}
