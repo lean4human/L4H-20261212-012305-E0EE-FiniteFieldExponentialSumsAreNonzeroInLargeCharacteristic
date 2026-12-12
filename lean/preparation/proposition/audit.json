@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The sum includes the zero field element. For the prime field the absolute trace is the identity, and for higher extensions it is the full field trace.",
+      "clause": "absolute-trace-sum",
+      "conclusion": "The defined scalar is the complex one-variable sum to which the terminal nonzero condition applies.",
+      "definitions": "Each summand evaluates the polynomial at the index, takes the field trace to the canonically embedded prime field, and applies the given additive character.",
+      "dependencies": "Mathlib supplies finite field algebra, polynomial evaluation, algebra trace, additive characters and the finite sum. Section Five specifies their order of composition.",
+      "hypotheses": "The finite field has prime characteristic, which gives the prime subfield and makes this absolute field trace available for every extension degree.",
+      "nonvacuity": "The field has at least two elements, so the sum is over a nonempty finite set. Separability of the finite field extension makes the trace pairing nondegenerate.",
+      "quantifiers": "The index runs over every element of the same finite field as the polynomial coefficients. The character is fixed within each such sum.",
+      "scope_and_credit": "Wan defines this one-variable exponential sum on printed page ten. The sum is the term studied in the conjecture and appears in his higher Kloosterman sum formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Replacing a bound by a larger natural number preserves its guarantee. The degree-one case is vacuous because its greatest common divisor with the field size minus one is one.",
+      "clause": "uniform-threshold",
+      "conclusion": "Above one threshold for the degree, all fields, polynomials and characters meeting the subsequent hypotheses must give a nonzero sum.",
+      "definitions": "The natural degree parameter with strict positivity represents positive integers. The natural bound represents a characteristic threshold for that degree.",
+      "dependencies": "The scope follows the placement of the bound in the Lean binders and Wan’s sufficiently-large-characteristic wording on printed pages three and twelve.",
+      "hypotheses": "Admissible primes are strictly above the chosen bound. The README assumptions confirm that the threshold is uniform over extension degrees, polynomials and nontrivial characters.",
+      "nonvacuity": "For degree two, arbitrarily large odd primes satisfy both arithmetic hypotheses, already over the prime field and also over extensions.",
+      "quantifiers": "For each positive degree the target selects one natural-number bound before quantifying over the prime, finite field, polynomial and character.",
+      "scope_and_credit": "Wan’s conjecture requires a degree-only threshold. The extension-dependent bound reported in his remarks covers a restricted range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the bound at least as large as the degree makes coprimality automatic above it, so the formulation also matches the abbreviated statement of Conjecture Five dot Eight.",
+      "clause": "prime-characteristic-and-coprimality",
+      "conclusion": "Every admissible prime contributes its finite-field instances to the same nonvanishing guarantee.",
+      "definitions": "The prime characteristic is the natural prime in the prime-field residue type. Natural-number coprimality states that the greatest common divisor of the degree and this prime is one.",
+      "dependencies": "Mathlib’s primality fact and field characteristic supply the prime-field algebra. The natural coprimality predicate directly expresses the arithmetic restriction.",
+      "hypotheses": "The target retains both the primality and degree-coprimality conditions in Conjecture One dot Seven along with the strict characteristic bound.",
+      "nonvacuity": "Arbitrarily large primes exceed any fixed degree and its threshold. Degree two and odd primes give instances that also meet the field-size condition.",
+      "quantifiers": "Every prime above the chosen bound and coprime to the degree is tested over every finite field of that characteristic.",
+      "scope_and_credit": "The coprimality clause originates in Wan’s Conjecture One dot Seven. His small-characteristic examples illustrate the separate role of the characteristic threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extension degree one is included. A field has at least two elements, so the natural subtraction by one gives the ordinary positive difference.",
+      "clause": "finite-fields-and-size-condition",
+      "conclusion": "For each finite field satisfying the field-size condition, the conjecture imposes nonvanishing on all eligible polynomials and characters.",
+      "definitions": "The finite field cardinality is the prime raised to the extension degree. Subtracting one gives the order of its multiplicative group.",
+      "dependencies": "The correspondence uses the cardinality theorem and existence of finite fields of every positive prime-power order. Transport along a field isomorphism preserves polynomial degree, trace and the sum.",
+      "hypotheses": "The strict greatest-common-divisor inequality uses the field cardinality minus one. The separate bound on the characteristic sits before the finite-field quantifier.",
+      "nonvacuity": "For degree two and every odd prime, each positive power of that prime has even predecessor, so the field-size hypothesis holds.",
+      "quantifiers": "The target covers every finite field of the chosen prime characteristic. Up to isomorphism these are the fields of prime-power size for all positive extension degrees.",
+      "scope_and_credit": "The greatest-common-divisor restriction appears in both formulations by Wan. The Artin–Schreier formulation on printed page fourteen retains the same field-size condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial has bottom degree. Nonzero constants have degree zero. Neither can meet the positive exact-degree requirement.",
+      "clause": "polynomial-of-exact-degree",
+      "conclusion": "The nonvanishing assertion is required for each polynomial of the given degree, including all choices of the leading coefficient that preserve that degree.",
+      "definitions": "Polynomial degree is computed before evaluation. The natural degree coerces into the degree type, whose bottom value represents the degree of the zero polynomial.",
+      "dependencies": "Mathlib’s polynomial degree and evaluation types distinguish a formal polynomial from the function it induces on a finite field.",
+      "hypotheses": "The field is the one used for both coefficient and evaluation domains, and a positive exact degree is imposed by equality.",
+      "nonvacuity": "The monomial with leading coefficient one of the specified positive degree is a polynomial over every eligible finite field.",
+      "quantifiers": "Every polynomial over the selected finite field of the indicated exact degree is quantified individually, with all coefficients ranging over the field.",
+      "scope_and_credit": "Wan’s Conjecture Five dot Eight states the exact-degree universal quantifier. Problem Five dot Two instead assigns an exact-degree count to each field and degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial character is excluded as in the paper. The canonical trace from a finite field to its prime field is surjective even when the trace of one is zero.",
+      "clause": "nontrivial-additive-character",
+      "conclusion": "Nonvanishing is required for its composite with the absolute trace. Multiplying all polynomials by a suitable nonzero scalar transports the assertion between character choices and preserves degree.",
+      "definitions": "An additive character sends addition to complex multiplication and sends zero to one. Its values are units because the values at opposite arguments multiply to one.",
+      "dependencies": "The trace pairing identifies the additive characters on the finite field with scalar multiples of a fixed trace character. Nonzero scalars correspond to nontrivial characters.",
+      "hypotheses": "The function is an additive character on the prime field and differs from the identity character, which is the constant-one character.",
+      "nonvacuity": "For any prime, mapping one to a primitive complex root of unity of that prime order defines a nontrivial character of the prime field.",
+      "quantifiers": "The conjecture tests every nontrivial prime-field additive character for every eligible polynomial. Wan can fix one such character when ranging over all polynomials.",
+      "scope_and_credit": "Printed page three uses the fixed nontrivial field character introduced earlier. In Section Five Wan explicitly passes to the trace character.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Wan gives vanishing examples outside the degree-only large-characteristic range. Such fixed examples are compatible with an existential threshold.",
+      "clause": "nonzero-complex-value",
+      "conclusion": "The theorem to establish is the universal nonzero assertion. The printed conjectures and the Lean target use the same direction.",
+      "definitions": "The target compares the sum of complex character values directly with complex zero. The subscript denotes the field over which all elements are summed.",
+      "dependencies": "This is the same exponential sum as in the opening of Section Five. The Lean target needs only the mathematical definitions from Mathlib.",
+      "hypotheses": "This implication applies once the positivity, strict characteristic bound, coprimality, field-size condition, exact degree and character hypotheses hold.",
+      "nonvacuity": "Degree two over arbitrary sufficiently large odd prime fields provides admissible tests. The monomial case in the paper illustrates the specified nonzero conclusion.",
+      "quantifiers": "The final assertion is inside the field, polynomial and character quantifiers with their admissibility conditions, all under the original degree-only threshold.",
+      "scope_and_credit": "Both conjecture statements are Wan’s. His partial cases and the Artin–Schreier criterion give context for the open claim. The separate degree-counting theorem provides the counting formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "160d0719ce52fdb480663b654cb64c4b9a5bc718500f091335131d26d6801221",
+  "repository": "lean4human/L4H-20261212-012305-E0EE-FiniteFieldExponentialSumsAreNonzeroInLargeCharacteristic",
+  "reviewer_operation": "site-review-1FDM1152-g1ifQfV39KBlJVpxLTT-x0cV2bC8SSj6tE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared Conjectures One dot Seven and Five dot Eight and the Section Five definition with the frozen manuscript and Lean declaration. The clauses cover the entire finite-field sum, positive degree, degree-only threshold, prime characteristic, coprimality, field cardinality condition, exact polynomial degree, nontrivial character and nonzero complex value. Scanning the same version identified the exact-degree counting question and the separate vanishing decision questions, as well as the equivalent Artin–Schreier formulation. Each source clause and Lean fragment is anchored to its frozen file.",
+  "source_digest": "edf1d85e772d2d592291d812356faa4c755351f55dd46c9f7bc72158a54b5b5e",
+  "target_id": "proposition"
+}
